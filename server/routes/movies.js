@@ -140,7 +140,7 @@ router.get('/:id', (req, res) => {
 });
 
 // Create a new movie
-router.post('/', (req, res) => {
+router.post('/', async (req, res) => {
   const { 
     title, 
     release_date, 
@@ -164,63 +164,82 @@ router.post('/', (req, res) => {
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
   `;
 
-  db.run(query, [title, release_date, sub_genre, director, plot, poster_url, runtime, country, language], function(err) {
+  db.run(query, [title, release_date, sub_genre, director, plot, poster_url, runtime, country, language], async function(err) {
     if (err) {
       return res.status(500).json({ error: err.message });
     }
 
     const movieId = this.lastID;
 
-    // Insert actors
-    actors.forEach(actor => {
-      db.run('INSERT OR IGNORE INTO actors (name) VALUES (?)', [actor.name], function(err) {
-        if (err) {
-          console.error('Error inserting actor:', err.message);
-          return;
-        }
-        
-        const actorId = this.lastID || null;
-        
-        if (actorId) {
-          db.run('INSERT INTO movie_actors (movie_id, actor_id, character_name) VALUES (?, ?, ?)', 
-            [movieId, actorId, actor.character_name]);
-        } else {
-          db.get('SELECT id FROM actors WHERE name = ?', [actor.name], (err, row) => {
-            if (row) {
-              db.run('INSERT INTO movie_actors (movie_id, actor_id, character_name) VALUES (?, ?, ?)', 
-                [movieId, row.id, actor.character_name]);
+    try {
+      // Insert actors sequentially
+      for (const actor of actors) {
+        await new Promise((resolve, reject) => {
+          db.run('INSERT OR IGNORE INTO actors (name) VALUES (?)', [actor.name], function(err) {
+            if (err) {
+              console.error('Error inserting actor:', err.message);
+              reject(err);
+              return;
             }
+            
+            db.get('SELECT id FROM actors WHERE name = ?', [actor.name], (err, row) => {
+              if (err) {
+                reject(err);
+                return;
+              }
+              if (row) {
+                db.run('INSERT INTO movie_actors (movie_id, actor_id, character_name) VALUES (?, ?, ?)', 
+                  [movieId, row.id, actor.character_name], (err) => {
+                    if (err) reject(err);
+                    else resolve();
+                  });
+              } else {
+                resolve();
+              }
+            });
           });
-        }
-      });
-    });
+        });
+      }
 
-    // Insert producers
-    producers.forEach(producer => {
-      db.run('INSERT OR IGNORE INTO producers (name, type) VALUES (?, ?)', 
-        [producer.name, producer.type || 'company'], function(err) {
-        if (err) {
-          console.error('Error inserting producer:', err.message);
-          return;
-        }
-        
-        const producerId = this.lastID || null;
-        
-        if (producerId) {
-          db.run('INSERT INTO movie_producers (movie_id, producer_id) VALUES (?, ?)', 
-            [movieId, producerId]);
-        } else {
-          db.get('SELECT id FROM producers WHERE name = ?', [producer.name], (err, row) => {
-            if (row) {
-              db.run('INSERT INTO movie_producers (movie_id, producer_id) VALUES (?, ?)', 
-                [movieId, row.id]);
+      // Insert producers sequentially
+      for (const producer of producers) {
+        await new Promise((resolve, reject) => {
+          db.run('INSERT OR IGNORE INTO producers (name, type) VALUES (?, ?)', 
+            [producer.name, producer.type || 'company'], function(err) {
+            if (err) {
+              console.error('Error inserting producer:', err.message);
+              reject(err);
+              return;
             }
+            
+            db.get('SELECT id FROM producers WHERE name = ?', [producer.name], (err, row) => {
+              if (err) {
+                reject(err);
+                return;
+              }
+              if (row) {
+                db.run('INSERT INTO movie_producers (movie_id, producer_id) VALUES (?, ?)', 
+                  [movieId, row.id], (err) => {
+                    if (err) reject(err);
+                    else resolve();
+                  });
+              } else {
+                resolve();
+              }
+            });
           });
-        }
-      });
-    });
+        });
+      }
 
-    res.status(201).json({ id: movieId, message: 'Movie created successfully' });
+      res.status(201).json({ id: movieId, message: 'Movie created successfully' });
+    } catch (error) {
+      console.error('Error inserting actors/producers:', error);
+      res.status(201).json({ 
+        id: movieId, 
+        message: 'Movie created successfully, but some actors/producers may not have been added',
+        warning: error.message 
+      });
+    }
   });
 });
 
@@ -264,6 +283,21 @@ router.put('/:id', (req, res) => {
   });
 });
 
+// Get unique sub-genres (placed before /:id to avoid route conflicts)
+router.get('/filters/sub-genres', (req, res) => {
+  db.all(`
+    SELECT DISTINCT sub_genre 
+    FROM movies 
+    WHERE sub_genre IS NOT NULL AND sub_genre != ''
+    ORDER BY sub_genre
+  `, [], (err, rows) => {
+    if (err) {
+      return res.status(500).json({ error: err.message });
+    }
+    res.json({ sub_genres: rows.map(r => r.sub_genre) });
+  });
+});
+
 // Delete a movie
 router.delete('/:id', (req, res) => {
   const movieId = req.params.id;
@@ -276,21 +310,6 @@ router.delete('/:id', (req, res) => {
       return res.status(404).json({ error: 'Movie not found' });
     }
     res.json({ message: 'Movie deleted successfully' });
-  });
-});
-
-// Get unique sub-genres
-router.get('/filters/sub-genres', (req, res) => {
-  db.all(`
-    SELECT DISTINCT sub_genre 
-    FROM movies 
-    WHERE sub_genre IS NOT NULL AND sub_genre != ''
-    ORDER BY sub_genre
-  `, [], (err, rows) => {
-    if (err) {
-      return res.status(500).json({ error: err.message });
-    }
-    res.json({ sub_genres: rows.map(r => r.sub_genre) });
   });
 });
 

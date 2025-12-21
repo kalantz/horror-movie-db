@@ -2,10 +2,12 @@ import React, { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { movieService, reviewService, watchlistService } from '../services/api';
 import { useAuth } from '../context/AuthContext';
+import { useNotification } from '../context/NotificationContext';
 
 const MovieDetails = () => {
   const { id } = useParams();
   const { isAuthenticated, user } = useAuth();
+  const { showNotification } = useNotification();
   const [movie, setMovie] = useState(null);
   const [reviews, setReviews] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -27,6 +29,7 @@ const MovieDetails = () => {
       setMovie(response.data);
     } catch (error) {
       console.error('Error fetching movie:', error);
+      showNotification('Failed to load movie details', 'error');
     } finally {
       setLoading(false);
     }
@@ -55,10 +58,10 @@ const MovieDetails = () => {
     try {
       await watchlistService.addToWatchlist(id);
       setInWatchlist(true);
-      alert('Added to watchlist!');
+      showNotification('Added to watchlist!', 'success');
     } catch (error) {
       console.error('Error adding to watchlist:', error);
-      alert(error.response?.data?.error || 'Failed to add to watchlist');
+      showNotification(error.response?.data?.error || 'Failed to add to watchlist', 'error');
     }
   };
 
@@ -66,16 +69,17 @@ const MovieDetails = () => {
     try {
       await watchlistService.removeFromWatchlist(id);
       setInWatchlist(false);
-      alert('Removed from watchlist!');
+      showNotification('Removed from watchlist!', 'info');
     } catch (error) {
       console.error('Error removing from watchlist:', error);
+      showNotification('Failed to remove from watchlist', 'error');
     }
   };
 
   const handleSubmitReview = async (e) => {
     e.preventDefault();
     if (!isAuthenticated) {
-      alert('Please login to submit a review');
+      showNotification('Please login to submit a review', 'error');
       return;
     }
 
@@ -88,10 +92,10 @@ const MovieDetails = () => {
       });
       setReviewForm({ rating: 5, review_text: '' });
       fetchReviews();
-      alert('Review submitted successfully!');
+      showNotification('Review submitted successfully!', 'success');
     } catch (error) {
       console.error('Error submitting review:', error);
-      alert(error.response?.data?.error || 'Failed to submit review');
+      showNotification(error.response?.data?.error || 'Failed to submit review', 'error');
     } finally {
       setSubmitting(false);
     }

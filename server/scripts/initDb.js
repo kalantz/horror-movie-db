@@ -193,55 +193,18 @@ async function initializeDatabase() {
     console.log('Inserting sample movie data...');
     
     for (const movie of sampleMovies) {
-      await new Promise((resolve, reject) => {
-        db.run(
-          `INSERT INTO movies (title, release_date, sub_genre, director, plot, runtime, country, language)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-          [movie.title, movie.release_date, movie.sub_genre, movie.director, movie.plot, movie.runtime, movie.country, movie.language],
-          function(err) {
-            if (err) {
-              console.error(`Error inserting movie ${movie.title}:`, err.message);
-              reject(err);
-              return;
-            }
-            
-            const movieId = this.lastID;
-            console.log(`Inserted: ${movie.title} (ID: ${movieId})`);
+      const movieId = await insertMovie(movie);
+      console.log(`Inserted: ${movie.title} (ID: ${movieId})`);
 
-            // Insert actors
-            movie.actors.forEach(actor => {
-              db.run('INSERT OR IGNORE INTO actors (name) VALUES (?)', [actor.name], function(err) {
-                if (!err) {
-                  const actorId = this.lastID;
-                  db.get('SELECT id FROM actors WHERE name = ?', [actor.name], (err, row) => {
-                    if (row) {
-                      db.run('INSERT INTO movie_actors (movie_id, actor_id, character_name) VALUES (?, ?, ?)', 
-                        [movieId, row.id, actor.character_name]);
-                    }
-                  });
-                }
-              });
-            });
+      // Insert actors sequentially
+      for (const actor of movie.actors) {
+        await insertActor(movieId, actor);
+      }
 
-            // Insert producers
-            movie.producers.forEach(producer => {
-              db.run('INSERT OR IGNORE INTO producers (name, type) VALUES (?, ?)', 
-                [producer.name, producer.type], function(err) {
-                if (!err) {
-                  db.get('SELECT id FROM producers WHERE name = ?', [producer.name], (err, row) => {
-                    if (row) {
-                      db.run('INSERT INTO movie_producers (movie_id, producer_id) VALUES (?, ?)', 
-                        [movieId, row.id]);
-                    }
-                  });
-                }
-              });
-            });
-
-            resolve();
-          }
-        );
-      });
+      // Insert producers sequentially
+      for (const producer of movie.producers) {
+        await insertProducer(movieId, producer);
+      }
     }
 
     console.log('\nDatabase initialization complete!');
@@ -258,6 +221,79 @@ async function initializeDatabase() {
       }
     });
   }
+}
+
+function insertMovie(movie) {
+  return new Promise((resolve, reject) => {
+    db.run(
+      `INSERT INTO movies (title, release_date, sub_genre, director, plot, runtime, country, language)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+      [movie.title, movie.release_date, movie.sub_genre, movie.director, movie.plot, movie.runtime, movie.country, movie.language],
+      function(err) {
+        if (err) {
+          console.error(`Error inserting movie ${movie.title}:`, err.message);
+          reject(err);
+        } else {
+          resolve(this.lastID);
+        }
+      }
+    );
+  });
+}
+
+function insertActor(movieId, actor) {
+  return new Promise((resolve, reject) => {
+    db.run('INSERT OR IGNORE INTO actors (name) VALUES (?)', [actor.name], function(err) {
+      if (err) {
+        reject(err);
+        return;
+      }
+      
+      db.get('SELECT id FROM actors WHERE name = ?', [actor.name], (err, row) => {
+        if (err) {
+          reject(err);
+          return;
+        }
+        if (row) {
+          db.run('INSERT INTO movie_actors (movie_id, actor_id, character_name) VALUES (?, ?, ?)', 
+            [movieId, row.id, actor.character_name], (err) => {
+              if (err) reject(err);
+              else resolve();
+            });
+        } else {
+          resolve();
+        }
+      });
+    });
+  });
+}
+
+function insertProducer(movieId, producer) {
+  return new Promise((resolve, reject) => {
+    db.run('INSERT OR IGNORE INTO producers (name, type) VALUES (?, ?)', 
+      [producer.name, producer.type], function(err) {
+      if (err) {
+        reject(err);
+        return;
+      }
+      
+      db.get('SELECT id FROM producers WHERE name = ?', [producer.name], (err, row) => {
+        if (err) {
+          reject(err);
+          return;
+        }
+        if (row) {
+          db.run('INSERT INTO movie_producers (movie_id, producer_id) VALUES (?, ?)', 
+            [movieId, row.id], (err) => {
+              if (err) reject(err);
+              else resolve();
+            });
+        } else {
+          resolve();
+        }
+      });
+    });
+  });
 }
 
 initializeDatabase();
