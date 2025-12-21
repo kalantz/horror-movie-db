@@ -12,11 +12,19 @@ A comprehensive full-stack application for horror movie enthusiasts to discover,
 - Sort results by title, release date, or director
 
 ### 👤 User Features
-- User authentication (register/login)
+- User authentication (register/login) with JWT tokens
 - Personal watchlist management
 - Mark movies as watched/unwatched
 - Rate movies (1-10 scale)
 - Write and read movie reviews
+
+### 🔒 Security Features
+- Password hashing with bcrypt
+- JWT-based authentication
+- Rate limiting to prevent abuse:
+  - General API: 100 requests per 15 minutes
+  - Authentication: 5 attempts per 15 minutes
+  - Write operations: 30 requests per 15 minutes
 
 ### 🎥 Movie Information
 - Comprehensive movie details including:

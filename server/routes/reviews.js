@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const db = require('../models/database');
 const { authenticateToken } = require('../middleware/auth');
+const { writeLimiter } = require('../middleware/rateLimiter');
 
 // Get reviews for a movie
 router.get('/movie/:movieId', (req, res) => {
@@ -40,7 +41,7 @@ router.get('/user/:userId', (req, res) => {
 });
 
 // Create or update a review
-router.post('/', authenticateToken, (req, res) => {
+router.post('/', authenticateToken, writeLimiter, (req, res) => {
   const { movie_id, rating, review_text } = req.body;
   const user_id = req.user.id;
 

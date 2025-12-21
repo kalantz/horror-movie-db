@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const db = require('../models/database');
+const { writeLimiter } = require('../middleware/rateLimiter');
 
 // Get all movies with optional filters
 router.get('/', (req, res) => {
@@ -140,7 +141,7 @@ router.get('/:id', (req, res) => {
 });
 
 // Create a new movie
-router.post('/', async (req, res) => {
+router.post('/', writeLimiter, async (req, res) => {
   const { 
     title, 
     release_date, 
@@ -244,7 +245,7 @@ router.post('/', async (req, res) => {
 });
 
 // Update a movie
-router.put('/:id', (req, res) => {
+router.put('/:id', writeLimiter, (req, res) => {
   const movieId = req.params.id;
   const { 
     title, 
@@ -299,7 +300,7 @@ router.get('/filters/sub-genres', (req, res) => {
 });
 
 // Delete a movie
-router.delete('/:id', (req, res) => {
+router.delete('/:id', writeLimiter, (req, res) => {
   const movieId = req.params.id;
 
   db.run('DELETE FROM movies WHERE id = ?', [movieId], function(err) {

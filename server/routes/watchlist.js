@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const db = require('../models/database');
 const { authenticateToken } = require('../middleware/auth');
+const { writeLimiter } = require('../middleware/rateLimiter');
 
 // Get user's watchlist
 router.get('/', authenticateToken, (req, res) => {
@@ -33,7 +34,7 @@ router.get('/', authenticateToken, (req, res) => {
 });
 
 // Add movie to watchlist
-router.post('/', authenticateToken, (req, res) => {
+router.post('/', authenticateToken, writeLimiter, (req, res) => {
   const { movie_id } = req.body;
   const user_id = req.user.id;
 
@@ -57,7 +58,7 @@ router.post('/', authenticateToken, (req, res) => {
 });
 
 // Mark movie as watched/unwatched
-router.put('/:movieId', authenticateToken, (req, res) => {
+router.put('/:movieId', authenticateToken, writeLimiter, (req, res) => {
   const movieId = req.params.movieId;
   const userId = req.user.id;
   const { watched } = req.body;
@@ -82,7 +83,7 @@ router.put('/:movieId', authenticateToken, (req, res) => {
 });
 
 // Remove movie from watchlist
-router.delete('/:movieId', authenticateToken, (req, res) => {
+router.delete('/:movieId', authenticateToken, writeLimiter, (req, res) => {
   const movieId = req.params.movieId;
   const userId = req.user.id;
 
