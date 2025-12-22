@@ -1,42 +1,99 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { movieService } from '../services/api';
 import MovieCard from '../components/MovieCard';
 
 const Home = () => {
   const [movies, setMovies] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [hasMore, setHasMore] = useState(true);
+  const [offset, setOffset] = useState(0);
   const [search, setSearch] = useState('');
   const [filters, setFilters] = useState({
     sub_genre: '',
     director: '',
     year_from: '',
     year_to: '',
-    sort_by: 'title',
-    order: 'ASC'
+    sort_by: 'created_at',
+    order: 'DESC'
   });
+  const observer = useRef();
 
-  useEffect(() => {
-    fetchMovies();
-  }, [filters]);
+  const MOVIES_PER_PAGE = 50;
 
-  const fetchMovies = async () => {
+  const fetchMovies = useCallback(async (currentOffset = 0) => {
     setLoading(true);
     try {
-      const params = { ...filters };
+      const params = { 
+        ...filters, 
+        limit: MOVIES_PER_PAGE, 
+        offset: currentOffset 
+      };
       if (search) params.search = search;
       
       const response = await movieService.getMovies(params);
-      setMovies(response.data.movies || []);
+      const newMovies = response.data.movies || [];
+      
+      setMovies(newMovies);
+      setOffset(MOVIES_PER_PAGE);
+      setHasMore(newMovies.length === MOVIES_PER_PAGE);
     } catch (error) {
       console.error('Error fetching movies:', error);
     } finally {
       setLoading(false);
     }
-  };
+  }, [filters, search]);
+
+  const loadMoreMovies = useCallback(async () => {
+    if (loadingMore || !hasMore) return;
+    
+    setLoadingMore(true);
+    try {
+      const params = { 
+        ...filters, 
+        limit: MOVIES_PER_PAGE, 
+        offset: offset 
+      };
+      if (search) params.search = search;
+      
+      const response = await movieService.getMovies(params);
+      const newMovies = response.data.movies || [];
+      
+      setMovies(prev => [...prev, ...newMovies]);
+      setOffset(prev => prev + MOVIES_PER_PAGE);
+      setHasMore(newMovies.length === MOVIES_PER_PAGE);
+    } catch (error) {
+      console.error('Error loading more movies:', error);
+    } finally {
+      setLoadingMore(false);
+    }
+  }, [filters, search, offset, loadingMore, hasMore]);
+
+  const lastMovieElementRef = useCallback(node => {
+    if (loading || loadingMore) return;
+    if (observer.current) observer.current.disconnect();
+    observer.current = new IntersectionObserver(entries => {
+      if (entries[0].isIntersecting && hasMore) {
+        loadMoreMovies();
+      }
+    });
+    if (node) observer.current.observe(node);
+  }, [loading, loadingMore, hasMore, loadMoreMovies]);
+
+  useEffect(() => {
+    // Reset and fetch new movies when filters change
+    setMovies([]);
+    setOffset(0);
+    setHasMore(true);
+    fetchMovies(0);
+  }, [filters, fetchMovies]);
 
   const handleSearch = (e) => {
     e.preventDefault();
-    fetchMovies();
+    setMovies([]);
+    setOffset(0);
+    setHasMore(true);
+    fetchMovies(0);
   };
 
   const handleFilterChange = (key, value) => {
@@ -143,13 +200,26 @@ const Home = () => {
       ) : (
         <>
           <p style={{ color: '#ccc', marginBottom: '1rem' }}>
-            Found {movies.length} movies
+            Showing {movies.length} movies {hasMore ? '(scroll for more)' : ''}
           </p>
           <div className="movie-grid">
-            {movies.map(movie => (
-              <MovieCard key={movie.id} movie={movie} />
-            ))}
+            {movies.map((movie, index) => {
+              if (movies.length === index + 1) {
+                return (
+                  <div ref={lastMovieElementRef} key={movie.id}>
+                    <MovieCard movie={movie} />
+                  </div>
+                );
+              } else {
+                return <MovieCard key={movie.id} movie={movie} />;
+              }
+            })}
           </div>
+          {loadingMore && (
+            <div className="loading" style={{ marginTop: '2rem' }}>
+              Loading more movies...
+            </div>
+          )}
         </>
       )}
     </div>

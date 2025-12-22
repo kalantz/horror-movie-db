@@ -1,0 +1,370 @@
+[
+  {
+    "id": 428,
+    "title": "First Love",
+    "release_date": "2004-02-13T06:00:00.000Z",
+    "reason": "no horror match",
+    "isHorror": true,
+    "classifyReason": "horror genre found"
+  },
+  {
+    "id": 628,
+    "title": "The Bar",
+    "release_date": "2017-02-15T06:00:00.000Z",
+    "reason": "no horror match",
+    "isHorror": true,
+    "classifyReason": "horror genre found"
+  },
+  {
+    "id": 1160,
+    "title": "The Exile",
+    "release_date": "2025-09-19T05:00:00.000Z",
+    "reason": "no horror match",
+    "isHorror": true,
+    "classifyReason": "horror genre found"
+  },
+  {
+    "id": 1374,
+    "title": "The Sin",
+    "release_date": "2024-03-29T05:00:00.000Z",
+    "reason": "no horror match",
+    "isHorror": true,
+    "classifyReason": "horror genre found"
+  },
+  {
+    "id": 1623,
+    "title": "After...",
+    "release_date": "2006-06-27T05:00:00.000Z",
+    "reason": "no horror match",
+    "isHorror": true,
+    "classifyReason": "horror genre found"
+  },
+  {
+    "id": 1782,
+    "title": "Chainsaw Man the stage",
+    "release_date": "2024-04-12T05:00:00.000Z",
+    "reason": "no horror match",
+    "isHorror": true,
+    "classifyReason": "horror genre found"
+  },
+  {
+    "id": 1827,
+    "title": "The Squad",
+    "release_date": "2011-10-07T05:00:00.000Z",
+    "reason": "no horror match",
+    "isHorror": true,
+    "classifyReason": "horror genre found"
+  },
+  {
+    "id": 2127,
+    "title": "Judge",
+    "release_date": "1991-06-15T05:00:00.000Z",
+    "reason": "no horror match",
+    "isHorror": true,
+    "classifyReason": "horror genre found"
+  },
+  {
+    "id": 2156,
+    "title": "The Maid",
+    "release_date": "2020-07-13T05:00:00.000Z",
+    "reason": "no horror match",
+    "isHorror": true,
+    "classifyReason": "horror genre found"
+  },
+  {
+    "id": 3062,
+    "title": "Them",
+    "release_date": "2006-07-19T05:00:00.000Z",
+    "reason": "no horror match",
+    "isHorror": true,
+    "classifyReason": "horror genre found"
+  },
+  {
+    "id": 3151,
+    "title": "The Ex",
+    "release_date": "2021-03-11T06:00:00.000Z",
+    "reason": "no horror match",
+    "isHorror": true,
+    "classifyReason": "horror genre found"
+  },
+  {
+    "id": 3669,
+    "title": "The Trail",
+    "release_date": "1983-03-31T06:00:00.000Z",
+    "reason": "no horror match",
+    "isHorror": true,
+    "classifyReason": "horror genre found"
+  },
+  {
+    "id": 3949,
+    "title": "The Record",
+    "release_date": "2000-08-26T05:00:00.000Z",
+    "reason": "no horror match",
+    "isHorror": true,
+    "classifyReason": "horror genre found"
+  },
+  {
+    "id": 4054,
+    "title": "Idiot",
+    "release_date": "2022-04-01T05:00:00.000Z",
+    "reason": "no horror match",
+    "isHorror": true,
+    "classifyReason": "horror genre found"
+  },
+  {
+    "id": 4075,
+    "title": "Connect",
+    "release_date": "2022-12-22T06:00:00.000Z",
+    "reason": "no horror match",
+    "isHorror": true,
+    "classifyReason": "horror genre found"
+  },
+  {
+    "id": 4110,
+    "title": "Cinderella",
+    "release_date": "2006-08-17T05:00:00.000Z",
+    "reason": "no horror match",
+    "isHorror": true,
+    "classifyReason": "horror genre found"
+  },
+  {
+    "id": 4150,
+    "title": "Pari",
+    "release_date": "2018-03-02T06:00:00.000Z",
+    "reason": "no horror match",
+    "isHorror": true,
+    "classifyReason": "horror genre found"
+  },
+  {
+    "id": 4233,
+    "title": "A Nightmare",
+    "release_date": "1896-12-25T06:00:00.000Z",
+    "reason": "no horror match",
+    "isHorror": true,
+    "classifyReason": "horror genre found"
+  },
+  {
+    "id": 4353,
+    "title": "Strawberry",
+    "release_date": "2015-09-11T05:00:00.000Z",
+    "reason": "no horror match",
+    "isHorror": true,
+    "classifyReason": "horror genre found"
+  },
+  {
+    "id": 4393,
+    "title": "Cinderella",
+    "release_date": "2021-09-24T05:00:00.000Z",
+    "reason": "no horror match",
+    "isHorror": true,
+    "classifyReason": "horror genre found"
+  },
+  {
+    "id": 4419,
+    "title": "Legends",
+    "release_date": "1968-03-01T06:00:00.000Z",
+    "reason": "no horror match",
+    "isHorror": true,
+    "classifyReason": "horror genre found"
+  },
+  {
+    "id": 4718,
+    "title": "Organ",
+    "release_date": "1996-07-06T05:00:00.000Z",
+    "reason": "no horror match",
+    "isHorror": true,
+    "classifyReason": "horror genre found"
+  },
+  {
+    "id": 4814,
+    "title": "Mo",
+    "release_date": "2016-12-30T06:00:00.000Z",
+    "reason": "no horror match",
+    "isHorror": true,
+    "classifyReason": "horror genre found"
+  },
+  {
+    "id": 4948,
+    "title": "Rider",
+    "release_date": "2024-12-10T06:00:00.000Z",
+    "reason": "no horror match",
+    "isHorror": true,
+    "classifyReason": "horror genre found"
+  },
+  {
+    "id": 5752,
+    "title": "Chain",
+    "release_date": "2003-07-19T05:00:00.000Z",
+    "reason": "no horror match",
+    "isHorror": true,
+    "classifyReason": "horror genre found"
+  },
+  {
+    "id": 5790,
+    "title": "Nak",
+    "release_date": "2008-04-03T05:00:00.000Z",
+    "reason": "no horror match",
+    "isHorror": true,
+    "classifyReason": "horror genre found"
+  },
+  {
+    "id": 5840,
+    "title": "Doctor",
+    "release_date": "2012-10-13T05:00:00.000Z",
+    "reason": "no horror match",
+    "isHorror": true,
+    "classifyReason": "horror genre found"
+  },
+  {
+    "id": 5842,
+    "title": "The Sisters",
+    "release_date": "2004-03-04T06:00:00.000Z",
+    "reason": "no horror match",
+    "isHorror": true,
+    "classifyReason": "horror genre found"
+  },
+  {
+    "id": 5846,
+    "title": "Kidnapped",
+    "release_date": "2010-06-17T05:00:00.000Z",
+    "reason": "no horror match",
+    "isHorror": true,
+    "classifyReason": "horror genre found"
+  },
+  {
+    "id": 6091,
+    "title": "Strange",
+    "release_date": "2022-09-22T05:00:00.000Z",
+    "reason": "no horror match",
+    "isHorror": true,
+    "classifyReason": "horror genre found"
+  },
+  {
+    "id": 6216,
+    "title": "Half",
+    "release_date": null,
+    "reason": "no horror match",
+    "isHorror": false,
+    "classifyReason": "no horror genre"
+  },
+  {
+    "id": 6230,
+    "title": "Graveyard",
+    "release_date": "1988-06-10T05:00:00.000Z",
+    "reason": "no horror match",
+    "isHorror": true,
+    "classifyReason": "horror genre found"
+  },
+  {
+    "id": 6248,
+    "title": "The Line",
+    "release_date": "1999-08-21T05:00:00.000Z",
+    "reason": "no horror match",
+    "isHorror": true,
+    "classifyReason": "horror genre found"
+  },
+  {
+    "id": 6395,
+    "title": "The Avenger",
+    "release_date": "1960-08-05T05:00:00.000Z",
+    "reason": "no horror match",
+    "isHorror": true,
+    "classifyReason": "horror genre found"
+  },
+  {
+    "id": 6733,
+    "title": "Vendetta",
+    "release_date": "1993-06-24T05:00:00.000Z",
+    "reason": "no horror match",
+    "isHorror": true,
+    "classifyReason": "horror genre found"
+  },
+  {
+    "id": 6928,
+    "title": "Rising",
+    "release_date": "2020-12-31T06:00:00.000Z",
+    "reason": "no horror match",
+    "isHorror": true,
+    "classifyReason": "horror genre found"
+  },
+  {
+    "id": 7007,
+    "title": "The Boys",
+    "release_date": "2024-03-29T05:00:00.000Z",
+    "reason": "no horror match",
+    "isHorror": true,
+    "classifyReason": "horror genre found"
+  },
+  {
+    "id": 7016,
+    "title": "The Maid",
+    "release_date": "2005-08-18T05:00:00.000Z",
+    "reason": "no horror match",
+    "isHorror": true,
+    "classifyReason": "horror genre found"
+  },
+  {
+    "id": 7337,
+    "title": "Labyrinth",
+    "release_date": "1996-04-26T05:00:00.000Z",
+    "reason": "no horror match",
+    "isHorror": true,
+    "classifyReason": "horror genre found"
+  },
+  {
+    "id": 7457,
+    "title": "Hero",
+    "release_date": "2010-11-18T06:00:00.000Z",
+    "reason": "no horror match",
+    "isHorror": true,
+    "classifyReason": "horror genre found"
+  },
+  {
+    "id": 7657,
+    "title": "Hunt",
+    "release_date": "2024-08-23T05:00:00.000Z",
+    "reason": "no horror match",
+    "isHorror": true,
+    "classifyReason": "horror genre found"
+  },
+  {
+    "id": 8430,
+    "title": "DARK DARK DARK",
+    "release_date": "2021-10-25T05:00:00.000Z",
+    "reason": "no horror match",
+    "isHorror": true,
+    "classifyReason": "horror genre found"
+  },
+  {
+    "id": 8570,
+    "title": "Id",
+    "release_date": "2005-09-01T05:00:00.000Z",
+    "reason": "no horror match",
+    "isHorror": true,
+    "classifyReason": "horror genre found"
+  },
+  {
+    "id": 8753,
+    "title": "The Fire",
+    "release_date": "2024-04-13T05:00:00.000Z",
+    "reason": "no horror match",
+    "isHorror": true,
+    "classifyReason": "horror genre found"
+  },
+  {
+    "id": 9582,
+    "title": "The Devil",
+    "release_date": "1981-05-06T05:00:00.000Z",
+    "reason": "no horror match",
+    "isHorror": true,
+    "classifyReason": "horror genre found"
+  },
+  {
+    "id": 9655,
+    "title": "Boa",
+    "release_date": "2006-04-27T05:00:00.000Z",
+    "reason": "no horror match",
+    "isHorror": true,
+    "classifyReason": "horror genre found"
+  }
+]

@@ -13,9 +13,9 @@ router.get('/', (req, res) => {
     producer, 
     year_from, 
     year_to,
-    sort_by = 'title',
-    order = 'ASC',
-    limit = 50,
+    sort_by = 'created_at',
+    order = 'DESC',
+    limit = 100,
     offset = 0
   } = req.query;
 

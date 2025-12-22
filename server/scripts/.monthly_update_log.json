@@ -1,0 +1,20 @@
+[
+  {
+    "timestamp": "2025-12-22T15:18:04.683Z",
+    "dateRange": {
+      "start": "2025-10-23",
+      "end": "2025-12-22"
+    },
+    "found": 400,
+    "imported": 3,
+    "skipped": 397,
+    "duration": 9,
+    "skipReasons": [
+      {
+        "tmdb_id": 1602351,
+        "title": "The Undead Water - Part III",
+        "reason": "enrich failed or not horror"
+      }
+    ]
+  }
+]

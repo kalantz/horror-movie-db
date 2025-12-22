@@ -1,0 +1,15 @@
+{
+  "totals": {
+    "skipped": 2,
+    "uniqueIds": 2,
+    "inDb": 1,
+    "notInDb": 1
+  },
+  "breakdown": {
+    "not_in_db:insert failed (check constraints or nulls)": 1,
+    "in_db:duplicate (already in DB)": 1
+  },
+  "sampleNotInDb": [
+    717096
+  ]
+}

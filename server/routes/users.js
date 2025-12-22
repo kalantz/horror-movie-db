@@ -26,10 +26,12 @@ router.post('/register', authLimiter, async (req, res) => {
       [username, email, hashedPassword],
       function(err) {
         if (err) {
-          if (err.message.includes('UNIQUE')) {
+          const msg = (err && err.message) || '';
+          // Handle MySQL duplicate key
+          if (msg.includes('Duplicate entry')) {
             return res.status(409).json({ error: 'Username or email already exists' });
           }
-          return res.status(500).json({ error: err.message });
+          return res.status(500).json({ error: msg });
         }
 
         const token = jwt.sign(

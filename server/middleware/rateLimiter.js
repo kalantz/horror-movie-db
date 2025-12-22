@@ -7,6 +7,10 @@ const generalLimiter = rateLimit({
   message: { error: 'Too many requests, please try again later.' },
   standardHeaders: true,
   legacyHeaders: false,
+  skip: (req, res) => {
+    // Skip rate limiting for localhost
+    return req.ip === '::1' || req.ip === '127.0.0.1' || req.ip === 'localhost';
+  }
 });
 
 // Stricter rate limiter for authentication endpoints
@@ -17,6 +21,10 @@ const authLimiter = rateLimit({
   standardHeaders: true,
   legacyHeaders: false,
   skipSuccessfulRequests: true, // Don't count successful requests
+  skip: (req, res) => {
+    // Skip rate limiting for localhost
+    return req.ip === '::1' || req.ip === '127.0.0.1' || req.ip === 'localhost';
+  }
 });
 
 // Rate limiter for write operations
@@ -26,6 +34,10 @@ const writeLimiter = rateLimit({
   message: { error: 'Too many requests, please try again later.' },
   standardHeaders: true,
   legacyHeaders: false,
+  skip: (req, res) => {
+    // Skip rate limiting for localhost
+    return req.ip === '::1' || req.ip === '127.0.0.1' || req.ip === 'localhost';
+  }
 });
 
 module.exports = {

@@ -1,6 +1,6 @@
 # Horror Movie Database 🎬
 
-A comprehensive full-stack application for horror movie enthusiasts to discover, search, filter, and review horror movies. Built with Node.js, Express, SQLite, and React.
+A comprehensive full-stack application for horror movie enthusiasts to discover, search, filter, and review horror movies. Built with Node.js, Express, MySQL, and React.
 
 ## Features
 
@@ -42,7 +42,7 @@ A comprehensive full-stack application for horror movie enthusiasts to discover,
 
 ### Backend
 - **Node.js** with Express.js
-- **SQLite** database
+- **MySQL** database (via `mysql2`)
 - **JWT** for authentication
 - **bcryptjs** for password hashing
 
@@ -58,7 +58,7 @@ A comprehensive full-stack application for horror movie enthusiasts to discover,
 - Node.js (v14 or higher)
 - npm or yarn
 
-### Setup Instructions
+### Setup Instructions (MySQL)
 
 1. **Clone the repository**
    ```bash
@@ -79,21 +79,29 @@ A comprehensive full-stack application for horror movie enthusiasts to discover,
    ```
 
 4. **Set up environment variables**
-   ```bash
-   cp .env.example .env
-   ```
-   Edit `.env` and update the values:
+   Create a `.env` file in the project root:
    ```
    PORT=5000
    JWT_SECRET=your_secure_secret_key_here
-   DATABASE_PATH=./database/horror_movies.db
+   MYSQL_HOST=localhost
+   MYSQL_USER=root
+   MYSQL_PASSWORD=your_mysql_password
+   MYSQL_DATABASE=horror_movieDB
+   TMDB_API_KEY=your_tmdb_api_key
    ```
 
-5. **Initialize the database**
+5. **Initialize the database schema**
    ```bash
    npm run init-db
    ```
-   This will create the database schema and populate it with sample horror movies.
+   This will create the MySQL schema `horror_movieDB` and tables.
+
+6. **Import movies (TMDb discovery)**
+   IMDb does not provide a free bulk import API. This project uses TMDb to discover horror movies and import details.
+   ```bash
+   npm run import-imdb
+   ```
+   This will populate movies, actors, and producers.
 
 6. **Start the application**
    
@@ -144,7 +152,7 @@ A comprehensive full-stack application for horror movie enthusiasts to discover,
 
 ## Database Schema
 
-The application uses SQLite with the following main tables:
+The application uses MySQL with the following main tables:
 - **users** - User accounts
 - **movies** - Movie information
 - **actors** - Actor names
@@ -192,7 +200,7 @@ horror-movie-db/
 │       ├── context/       # Context providers
 │       ├── services/      # API services
 │       └── App.js         # Main app component
-├── database/              # SQLite database
+├── server/models/         # MySQL connector & schema
 ├── package.json           # Backend dependencies
 └── README.md
 ```
