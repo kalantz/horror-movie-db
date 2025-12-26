@@ -9,6 +9,7 @@ const Home = () => {
   const [hasMore, setHasMore] = useState(true);
   const [offset, setOffset] = useState(0);
   const [search, setSearch] = useState('');
+  const [genres, setGenres] = useState([]);
   const [filters, setFilters] = useState({
     sub_genre: '',
     director: '',
@@ -20,6 +21,19 @@ const Home = () => {
   const observer = useRef();
 
   const MOVIES_PER_PAGE = 50;
+
+  // Fetch available genres on mount
+  useEffect(() => {
+    const fetchGenres = async () => {
+      try {
+        const response = await movieService.getGenres();
+        setGenres(response.data.genres || []);
+      } catch (error) {
+        console.error('Error fetching genres:', error);
+      }
+    };
+    fetchGenres();
+  }, []);
 
   const fetchMovies = useCallback(async (currentOffset = 0) => {
     setLoading(true);
@@ -120,14 +134,17 @@ const Home = () => {
 
         <div className="filters">
           <div className="filter-group">
-            <label>Sub-Genre</label>
-            <input
-              type="text"
-              placeholder="e.g., Slasher, Supernatural"
+            <label>Genre / Sub-Genre</label>
+            <select
               value={filters.sub_genre}
               onChange={(e) => handleFilterChange('sub_genre', e.target.value)}
-              className="search-input"
-            />
+              className="filter-select"
+            >
+              <option value="">All Genres</option>
+              {genres.map(genre => (
+                <option key={genre} value={genre}>{genre}</option>
+              ))}
+            </select>
           </div>
 
           <div className="filter-group">

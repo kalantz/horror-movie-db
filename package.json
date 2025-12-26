@@ -11,8 +11,10 @@
     "build": "cd client && npm run build",
     "install-all": "npm install && cd client && npm install",
     "init-db": "node server/scripts/initDb.js",
-    "audit-db": "node server/scripts/auditDb.js",
-    "monthly-update": "node server/scripts/monthlyUpdate.js"
+    "db-utils": "node server/scripts/dbUtils.js",
+    "monthly-update": "node server/scripts/monthlyUpdate.js",
+    "classify-subgenres": "node server/scripts/classifyHorrorSubgenres.js",
+    "classify-skipped": "node server/scripts/classifySkipped.js"
   },
   "keywords": [
     "horror",

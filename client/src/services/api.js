@@ -21,7 +21,7 @@ export const movieService = {
   createMovie: (data) => api.post('/movies', data),
   updateMovie: (id, data) => api.put(`/movies/${id}`, data),
   deleteMovie: (id) => api.delete(`/movies/${id}`),
-  getSubGenres: () => api.get('/movies/filters/sub-genres'),
+  getGenres: () => api.get('/movies/filters/genres'),
 };
 
 export const userService = {
