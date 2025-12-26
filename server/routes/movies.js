@@ -299,6 +299,35 @@ router.get('/filters/sub-genres', (req, res) => {
   });
 });
 
+// Get unique genres for filtering
+router.get('/filters/genres', async (req, res) => {
+  try {
+    const rows = await db.query(`
+      SELECT DISTINCT sub_genre 
+      FROM movies 
+      WHERE sub_genre IS NOT NULL AND sub_genre != ''
+    `);
+    
+    // Extract individual genres from comma-separated lists
+    const genresSet = new Set();
+    rows.forEach(row => {
+      const genres = row.sub_genre.split(',').map(g => g.trim());
+      genres.forEach(genre => {
+        if (genre && genre !== 'Horror') { // Exclude 'Horror' since all movies are horror
+          genresSet.add(genre);
+        }
+      });
+    });
+    
+    // Convert to sorted array
+    const uniqueGenres = Array.from(genresSet).sort();
+    
+    res.json({ genres: uniqueGenres });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 // Delete a movie
 router.delete('/:id', writeLimiter, (req, res) => {
   const movieId = req.params.id;
