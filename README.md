@@ -1,24 +1,24 @@
-# Horror Movie Database 🎬
+# Horror Movie Database
 
 A comprehensive full-stack application for horror movie enthusiasts to discover, search, filter, and review horror movies. Built with Node.js, Express, MySQL, and React.
 
 ## Features
 
-### 🔍 Search & Filter
+### Search & Filter
 - Search movies by title or plot
 - Filter by sub-genre (Slasher, Supernatural, Psychological Horror, etc.)
 - Filter by director, actors, producers, and production companies
 - Filter by release date range
 - Sort results by title, release date, or director
 
-### 👤 User Features
+### User Features
 - User authentication (register/login) with JWT tokens
 - Personal watchlist management
 - Mark movies as watched/unwatched
 - Rate movies (1-10 scale)
 - Write and read movie reviews
 
-### 🔒 Security Features
+### Security Features
 - Password hashing with bcrypt
 - JWT-based authentication
 - Rate limiting to prevent abuse:
@@ -26,7 +26,7 @@ A comprehensive full-stack application for horror movie enthusiasts to discover,
   - Authentication: 5 attempts per 15 minutes
   - Write operations: 30 requests per 15 minutes
 
-### 🎥 Movie Information
+### Movie Information
 - Comprehensive movie details including:
   - Title, release date, runtime
   - Director, cast, and production companies
@@ -34,7 +34,7 @@ A comprehensive full-stack application for horror movie enthusiasts to discover,
   - Sub-genres
   - User ratings and reviews
 
-### 📱 Responsive Design
+### Responsive Design
 - Mobile-friendly web interface
 - Works seamlessly across all devices
 
