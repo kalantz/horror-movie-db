@@ -117,9 +117,12 @@ router.get('/:id', (req, res) => {
           return res.status(500).json({ error: err.message });
         }
 
-        // Get average rating
+        // Get average ratings (overall 1-5 and legacy 1-10)
         db.get(`
-          SELECT AVG(rating) as avg_rating, COUNT(*) as review_count
+          SELECT 
+            AVG(overall_rating) AS avg_overall_rating,
+            AVG(rating) AS avg_legacy_rating,
+            COUNT(*) AS review_count
           FROM reviews
           WHERE movie_id = ?
         `, [movieId], (err, ratingInfo) => {
@@ -131,7 +134,8 @@ router.get('/:id', (req, res) => {
             ...movie,
             actors,
             producers,
-            avg_rating: ratingInfo.avg_rating ? parseFloat(ratingInfo.avg_rating).toFixed(1) : null,
+            avg_overall_rating: ratingInfo.avg_overall_rating ? parseFloat(ratingInfo.avg_overall_rating).toFixed(1) : null,
+            avg_legacy_rating: ratingInfo.avg_legacy_rating ? parseFloat(ratingInfo.avg_legacy_rating).toFixed(1) : null,
             review_count: ratingInfo.review_count
           });
         });

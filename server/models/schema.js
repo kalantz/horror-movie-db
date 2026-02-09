@@ -82,7 +82,8 @@ const initDatabase = async () => {
       user_id INT NOT NULL,
       movie_id INT NOT NULL,
       rating TINYINT NOT NULL,
-      review_text TEXT,
+      overall_comment TEXT,
+      overall_rating DECIMAL(3,1),
       created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
       updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
       CONSTRAINT fk_r_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
@@ -136,6 +137,39 @@ const initDatabase = async () => {
     if (!(`${err.message}`.includes('Duplicate column name') || `${err.message}`.includes('exists'))) {
       console.warn('tmdb_id column not added:', err.message);
     }
+  }
+
+  // Ensure detailed review support tables/columns exist
+  try {
+    await tempConn2.query(`CREATE TABLE IF NOT EXISTS review_details (
+      id INT AUTO_INCREMENT PRIMARY KEY,
+      review_id INT NOT NULL,
+      category VARCHAR(50) NOT NULL,
+      rating TINYINT NOT NULL,
+      comment TEXT,
+      CONSTRAINT fk_rd_review FOREIGN KEY (review_id) REFERENCES reviews(id) ON DELETE CASCADE,
+      INDEX idx_rd_review_id (review_id),
+      INDEX idx_rd_category (category)
+    )`);
+    console.log('Ensured review_details table exists');
+  } catch (err) {
+    console.warn('review_details table creation issue:', err.message);
+  }
+
+  try {
+    // Add columns if missing
+    const [cols] = await tempConn2.query("SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = 'horror_moviesDB' AND TABLE_NAME = 'reviews'");
+    const names = new Set(cols.map(c => c.COLUMN_NAME));
+    if (!names.has('overall_comment')) {
+      await tempConn2.query('ALTER TABLE reviews ADD COLUMN overall_comment TEXT');
+      console.log('Added reviews.overall_comment column');
+    }
+    if (!names.has('overall_rating')) {
+      await tempConn2.query('ALTER TABLE reviews ADD COLUMN overall_rating DECIMAL(3,1)');
+      console.log('Added reviews.overall_rating column');
+    }
+  } catch (err) {
+    console.warn('reviews columns migration issue:', err.message);
   }
   await tempConn2.end();
 

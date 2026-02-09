@@ -1,5 +1,23 @@
 [
   {
+    "timestamp": "2026-01-23T18:14:26.513Z",
+    "dateRange": {
+      "start": "2025-11-24",
+      "end": "2026-01-23"
+    },
+    "found": 400,
+    "imported": 242,
+    "skipped": 158,
+    "duration": 53,
+    "skipReasons": [
+      {
+        "tmdb_id": 1621607,
+        "title": "Poppin-Play Kitchen (PILOT)",
+        "reason": "enrich failed or not horror"
+      }
+    ]
+  },
+  {
     "timestamp": "2025-12-22T15:18:04.683Z",
     "dateRange": {
       "start": "2025-10-23",

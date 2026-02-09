@@ -1,26 +1,31 @@
 import React, { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { movieService, reviewService, watchlistService } from '../services/api';
+import ReviewForm from '../components/ReviewForm';
 import { useAuth } from '../context/AuthContext';
 import { useNotification } from '../context/NotificationContext';
 
 const MovieDetails = () => {
   const { id } = useParams();
-  const { isAuthenticated, user } = useAuth();
+  const { isAuthenticated } = useAuth();
   const { showNotification } = useNotification();
   const [movie, setMovie] = useState(null);
   const [reviews, setReviews] = useState([]);
   const [loading, setLoading] = useState(true);
   const [inWatchlist, setInWatchlist] = useState(false);
-  const [reviewForm, setReviewForm] = useState({ rating: 5, review_text: '' });
-  const [submitting, setSubmitting] = useState(false);
+  const [reviewSubmitting, setReviewSubmitting] = useState(false);
+  const [expanded, setExpanded] = useState({});
 
   useEffect(() => {
-    fetchMovieDetails();
-    fetchReviews();
-    if (isAuthenticated) {
-      checkWatchlist();
-    }
+    const loadData = async () => {
+      await fetchMovieDetails();
+      await fetchReviews();
+      if (isAuthenticated) {
+        await checkWatchlist();
+      }
+    };
+    loadData();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id, isAuthenticated]);
 
   const fetchMovieDetails = async () => {
@@ -76,28 +81,21 @@ const MovieDetails = () => {
     }
   };
 
-  const handleSubmitReview = async (e) => {
-    e.preventDefault();
+  const submitDetailedReview = async (payload) => {
     if (!isAuthenticated) {
       showNotification('Please login to submit a review', 'error');
       return;
     }
-
-    setSubmitting(true);
+    setReviewSubmitting(true);
     try {
-      await reviewService.createReview({
-        movie_id: id,
-        rating: reviewForm.rating,
-        review_text: reviewForm.review_text
-      });
-      setReviewForm({ rating: 5, review_text: '' });
-      fetchReviews();
+      await reviewService.createReview({ movie_id: id, ...payload });
+      await fetchReviews();
       showNotification('Review submitted successfully!', 'success');
     } catch (error) {
       console.error('Error submitting review:', error);
       showNotification(error.response?.data?.error || 'Failed to submit review', 'error');
     } finally {
-      setSubmitting(false);
+      setReviewSubmitting(false);
     }
   };
 
@@ -153,11 +151,11 @@ const MovieDetails = () => {
             {movie.language || 'N/A'}
           </div>
 
-          {movie.avg_rating && (
+          {(movie.avg_overall_rating || movie.avg_legacy_rating) && (
             <div className="detail-row">
               <span className="detail-label">Average Rating:</span>
               <span style={{ color: '#ff0000', fontWeight: 'bold' }}>
-                {movie.avg_rating}/10
+                {movie.avg_overall_rating ? `${movie.avg_overall_rating}/5` : `${(movie.avg_legacy_rating && (Math.round((movie.avg_legacy_rating/2)*10)/10)) || 'N/A'}/5`}
               </span>
               {' '}({movie.review_count} reviews)
             </div>
@@ -210,32 +208,7 @@ const MovieDetails = () => {
         <h2>Reviews</h2>
 
         {isAuthenticated && (
-          <form onSubmit={handleSubmitReview} className="review-form">
-            <div className="form-group">
-              <label>Rating (1-10)</label>
-              <input
-                type="number"
-                min="1"
-                max="10"
-                value={reviewForm.rating}
-                onChange={(e) => setReviewForm({ ...reviewForm, rating: e.target.value })}
-                className="form-input"
-                required
-              />
-            </div>
-            <div className="form-group">
-              <label>Your Review</label>
-              <textarea
-                value={reviewForm.review_text}
-                onChange={(e) => setReviewForm({ ...reviewForm, review_text: e.target.value })}
-                className="form-textarea"
-                placeholder="Share your thoughts about this movie..."
-              />
-            </div>
-            <button type="submit" className="btn btn-primary" disabled={submitting}>
-              {submitting ? 'Submitting...' : 'Submit Review'}
-            </button>
-          </form>
+          <ReviewForm onSubmit={submitDetailedReview} submitting={reviewSubmitting} />
         )}
 
         {reviews.length === 0 ? (
@@ -246,14 +219,33 @@ const MovieDetails = () => {
               <div key={review.id} className="review-card">
                 <div className="review-header">
                   <span className="review-author">{review.username}</span>
-                  <span className="review-rating">{review.rating}/10</span>
+                  <span className="review-rating">{(review.overall_rating ?? Math.round((review.rating||0)/2 * 10)/10)}/5</span>
                 </div>
-                {review.review_text && (
-                  <p className="review-text">{review.review_text}</p>
+                {review.overall_comment && (
+                  <p className="review-text">{review.overall_comment}</p>
                 )}
                 <div style={{ fontSize: '0.85rem', color: '#666', marginTop: '0.5rem' }}>
                   {new Date(review.created_at).toLocaleDateString()}
                 </div>
+
+                {review.details && review.details.length > 0 && (
+                  <div style={{ marginTop: '0.5rem' }}>
+                    <button className="btn btn-secondary" onClick={() => setExpanded(prev => ({ ...prev, [review.id]: !prev[review.id] }))}>
+                      {expanded[review.id] ? 'Hide Details' : 'Show Details'}
+                    </button>
+                    {expanded[review.id] && (
+                      <div className="review-details-grid" style={{ marginTop: '0.5rem' }}>
+                        {review.details.map(d => (
+                          <div key={`${review.id}-${d.category}`} className="review-detail-row">
+                            <span className="detail-label">{d.category.charAt(0).toUpperCase() + d.category.slice(1)}:</span>
+                            <span className="detail-value">{d.rating}/5</span>
+                            {d.comment && <div className="detail-comment">{d.comment}</div>}
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )}
               </div>
             ))}
           </div>

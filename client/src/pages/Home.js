@@ -9,7 +9,11 @@ const Home = () => {
   const [hasMore, setHasMore] = useState(true);
   const [offset, setOffset] = useState(0);
   const [search, setSearch] = useState('');
+<<<<<<< Updated upstream
   const [genres, setGenres] = useState([]);
+=======
+  const [searchTerm, setSearchTerm] = useState('');
+>>>>>>> Stashed changes
   const [filters, setFilters] = useState({
     sub_genre: '',
     director: '',
@@ -19,6 +23,7 @@ const Home = () => {
     order: 'DESC'
   });
   const observer = useRef();
+  const searchDebounceRef = useRef();
 
   const MOVIES_PER_PAGE = 50;
 
@@ -43,7 +48,7 @@ const Home = () => {
         limit: MOVIES_PER_PAGE, 
         offset: currentOffset 
       };
-      if (search) params.search = search;
+      if (searchTerm) params.search = searchTerm;
       
       const response = await movieService.getMovies(params);
       const newMovies = response.data.movies || [];
@@ -68,7 +73,7 @@ const Home = () => {
         limit: MOVIES_PER_PAGE, 
         offset: offset 
       };
-      if (search) params.search = search;
+      if (searchTerm) params.search = searchTerm;
       
       const response = await movieService.getMovies(params);
       const newMovies = response.data.movies || [];
@@ -81,7 +86,7 @@ const Home = () => {
     } finally {
       setLoadingMore(false);
     }
-  }, [filters, search, offset, loadingMore, hasMore]);
+  }, [filters, searchTerm, offset, loadingMore, hasMore]);
 
   const lastMovieElementRef = useCallback(node => {
     if (loading || loadingMore) return;
@@ -95,20 +100,31 @@ const Home = () => {
   }, [loading, loadingMore, hasMore, loadMoreMovies]);
 
   useEffect(() => {
-    // Reset and fetch new movies when filters change
+    // Reset and fetch new movies when filters or search term change
     setMovies([]);
     setOffset(0);
     setHasMore(true);
     fetchMovies(0);
-  }, [filters, fetchMovies]);
+  }, [filters, searchTerm, fetchMovies]);
 
   const handleSearch = (e) => {
     e.preventDefault();
+    setSearchTerm(search);
     setMovies([]);
     setOffset(0);
     setHasMore(true);
-    fetchMovies(0);
   };
+
+  // Debounced search effect
+  useEffect(() => {
+    if (searchDebounceRef.current) clearTimeout(searchDebounceRef.current);
+    searchDebounceRef.current = setTimeout(() => {
+      if (search !== searchTerm) {
+        setSearchTerm(search);
+      }
+    }, 500);
+    return () => clearTimeout(searchDebounceRef.current);
+  }, [search, searchTerm]);
 
   const handleFilterChange = (key, value) => {
     setFilters(prev => ({ ...prev, [key]: value }));

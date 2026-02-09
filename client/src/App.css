@@ -357,6 +357,30 @@ body {
   color: #ccc;
 }
 
+/* Star Rating */
+.star-input {
+  display: flex;
+  align-items: center;
+}
+.star-button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0 2px;
+}
+.star-button:focus {
+  outline: 1px dashed #ffcc00;
+  outline-offset: 2px;
+}
+.star {
+  font-size: 1.25rem;
+  color: rgba(255, 255, 255, 0.35);
+}
+.star.filled {
+  color: #ffcc00;
+  text-shadow: 0 0 6px rgba(255, 204, 0, 0.6);
+}
+
 /* Auth Pages */
 .auth-container {
   max-width: 400px;
