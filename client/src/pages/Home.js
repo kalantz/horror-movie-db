@@ -11,7 +11,11 @@ const Home = () => {
   const [search, setSearch] = useState('');
 <<<<<<< Updated upstream
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
   const [genres, setGenres] = useState([]);
+=======
+  const [searchTerm, setSearchTerm] = useState('');
+>>>>>>> Stashed changes
 =======
   const [searchTerm, setSearchTerm] = useState('');
 >>>>>>> Stashed changes
